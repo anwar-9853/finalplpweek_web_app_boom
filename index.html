@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Web Experience | CSS3 & JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-magic"></i> Interactive Web Experience</h1>
+        <p class="subtitle">Combining CSS3 Animations with JavaScript Functions</p>
+    </header>
+
+    <main>
+        <!-- Part 1: CSS3 Animations Section -->
+        <section id="part1" class="section">
+            <h2>Part 1: CSS3 Transitions & Animations</h2>
+            <p class="section-description">Pure CSS animations that respond to user interactions</p>
+            
+            <div class="animation-demo">
+                <div class="demo-container">
+                    <h3>Button Hover Effects</h3>
+                    <div class="button-group">
+                        <button class="btn btn-1">Grow & Color</button>
+                        <button class="btn btn-2">3D Flip</button>
+                        <button class="btn btn-3">Shake & Glow</button>
+                        <button class="btn btn-4">Pulse</button>
+                    </div>
+                </div>
+                
+                <div class="demo-container">
+                    <h3>Continuous Animations</h3>
+                    <div class="continuous-animations">
+                        <div class="animation-box bounce">
+                            <i class="fas fa-basketball-ball"></i>
+                            <span>Bounce</span>
+                        </div>
+                        <div class="animation-box rotate">
+                            <i class="fas fa-cog"></i>
+                            <span>Rotate</span>
+                        </div>
+                        <div class="animation-box color-change">
+                            <i class="fas fa-palette"></i>
+                            <span>Color Shift</span>
+                        </div>
+                        <div class="animation-box float">
+                            <i class="fas fa-cloud"></i>
+                            <span>Float</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="demo-container">
+                    <h3>Transform Effects</h3>
+                    <div class="transform-demo">
+                        <div class="card transform-card">
+                            <div class="card-front">
+                                <i class="fas fa-star"></i>
+                                <p>Hover to transform</p>
+                            </div>
+                        </div>
+                        <div class="card transform-card">
+                            <div class="card-front">
+                                <i class="fas fa-heart"></i>
+                                <p>Hover to transform</p>
+                            </div>
+                        </div>
+                        <div class="card transform-card">
+                            <div class="card-front">
+                                <i class="fas fa-moon"></i>
+                                <p>Hover to transform</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 2: JavaScript Functions Section -->
+        <section id="part2" class="section">
+            <h2>Part 2: JavaScript Functions</h2>
+            <p class="section-description">Demonstrating scope, parameters, and return values</p>
+            
+            <div class="function-demo">
+                <div class="demo-container">
+                    <h3>Function Parameters & Return Values</h3>
+                    <div class="function-controls">
+                        <div class="input-group">
+                            <label for="num1">Enter first number:</label>
+                            <input type="number" id="num1" value="15">
+                        </div>
+                        <div class="input-group">
+                            <label for="num2">Enter second number:</label>
+                            <input type="number" id="num2" value="7">
+                        </div>
+                        <div class="button-group">
+                            <button id="calculate-sum" class="func-btn">Calculate Sum</button>
+                            <button id="calculate-product" class="func-btn">Calculate Product</button>
+                            <button id="calculate-power" class="func-btn">Calculate Power</button>
+                            <button id="generate-random" class="func-btn">Generate Random</button>
+                        </div>
+                        <div class="result-container">
+                            <h4>Function Result:</h4>
+                            <div id="function-result" class="result-box">Click a button to see results</div>
+                            <div class="scope-info">
+                                <p><strong>Scope Demonstration:</strong> Local variables inside functions cannot be accessed globally.</p>
+                                <p>Try accessing <code>localVar</code> in console to see scope in action.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="demo-container">
+                    <h3>Reusable Functions</h3>
+                    <div class="reusable-functions">
+                        <div class="function-card">
+                            <h4>Color Generator</h4>
+                            <p>Generate random colors with reusable function</p>
+                            <button id="generate-color" class="func-btn">Generate Color</button>
+                            <div id="color-display" class="color-box"></div>
+                        </div>
+                        <div class="function-card">
+                            <h4>Text Manipulator</h4>
+                            <p>Transform text with reusable functions</p>
+                            <input type="text" id="text-input" value="Hello World!">
+                            <div class="button-group">
+                                <button id="uppercase-btn" class="func-btn">Uppercase</button>
+                                <button id="reverse-btn" class="func-btn">Reverse</button>
+                            </div>
+                            <div id="text-result" class="result-box"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 3: Combined CSS & JavaScript Section -->
+        <section id="part3" class="section">
+            <h2>Part 3: Combining CSS Animations with JavaScript</h2>
+            <p class="section-description">JavaScript triggering CSS animations dynamically</p>
+            
+            <div class="combination-demo">
+                <div class="demo-container">
+                    <h3>Animation Controller</h3>
+                    <div class="animation-controller">
+                        <div id="animated-box" class="anim-box">
+                            <span>Animated Box</span>
+                        </div>
+                        <div class="controls">
+                            <button id="start-animation" class="control-btn">
+                                <i class="fas fa-play"></i> Start Animation
+                            </button>
+                            <button id="stop-animation" class="control-btn">
+                                <i class="fas fa-stop"></i> Stop Animation
+                            </button>
+                            <button id="change-animation" class="control-btn">
+                                <i class="fas fa-random"></i> Change Animation
+                            </button>
+                            <button id="reset-animation" class="control-btn">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                        <div class="animation-status">
+                            <p>Current Animation: <span id="current-animation">None</span></p>
+                            <p>Status: <span id="animation-status">Idle</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="demo-container">
+                    <h3>Card Flip Animation</h3>
+                    <p>Click on a card to flip it</p>
+                    <div class="flip-container">
+                        <div class="flip-card" id="card1">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <i class="fas fa-question"></i>
+                                    <p>Click to flip</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <i class="fas fa-check"></i>
+                                    <p>JavaScript triggered this flip!</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flip-card" id="card2">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <i class="fas fa-question"></i>
+                                    <p>Click to flip</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <i class="fas fa-code"></i>
+                                    <p>CSS + JavaScript = Magic!</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flip-card" id="card3">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <i class="fas fa-question"></i>
+                                    <p>Click to flip</p>
+                                </div>
+                                <div class="flip-card-back">
+                                    <i class="fas fa-rocket"></i>
+                                    <p>Interactive Web Experience</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-controls">
+                        <button id="flip-all" class="control-btn">Flip All Cards</button>
+                        <button id="reset-flip" class="control-btn">Reset All Cards</button>
+                    </div>
+                </div>
+                
+                <div class="demo-container">
+                    <h3>Modal Popup with Animation</h3>
+                    <p>Click the button to trigger a modal with animated entrance</p>
+                    <button id="open-modal" class="modal-btn">
+                        <i class="fas fa-external-link-alt"></i> Open Modal
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Modal Structure -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Animated Modal</h3>
+                    <button id="close-modal" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>This modal appears with a CSS animation that is triggered by JavaScript!</p>
+                    <p>The animation includes:</p>
+                    <ul>
+                        <li>Fade in effect</li>
+                        <li>Slide up from bottom</li>
+                        <li>Scale transformation</li>
+                    </ul>
+                    <p>Click the close button or outside the modal to close it with a fade-out animation.</p>
+                </div>
+                <div class="modal-footer">
+                    <button id="modal-action" class="func-btn">Cool Animation!</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Interactive Web Experience | PLP Web Technologies Assignment</p>
+        <p>CSS3 Animations + JavaScript Functions Integration</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

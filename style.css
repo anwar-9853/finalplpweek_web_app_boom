@@ -1,0 +1,720 @@
+/* ============================================
+   Base Styles & Variables
+   ============================================ */
+:root {
+    --primary-color: #6c5ce7;
+    --secondary-color: #a29bfe;
+    --accent-color: #fd79a8;
+    --dark-color: #2d3436;
+    --light-color: #f9f9f9;
+    --success-color: #00b894;
+    --warning-color: #fdcb6e;
+    --danger-color: #e17055;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+    --border-radius: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: #f5f7fa;
+    padding-bottom: 40px;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow);
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.section {
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 30px;
+    margin: 0 auto 40px;
+    max-width: 1200px;
+    box-shadow: var(--shadow);
+}
+
+.section h2 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section h2:before {
+    content: "•";
+    color: var(--accent-color);
+    font-size: 2rem;
+}
+
+.section-description {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.demo-container {
+    margin-bottom: 40px;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    background-color: #f8f9fa;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.demo-container h3 {
+    color: var(--dark-color);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.demo-container h3:before {
+    content: "▶";
+    color: var(--accent-color);
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   Part 1: CSS3 Animations Styles
+   ============================================ */
+
+/* Button hover effects */
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-1 {
+    background-color: var(--primary-color);
+    color: white;
+    /* Transition for smooth color and transform change */
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-1:hover {
+    background-color: var(--accent-color);
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(253, 121, 168, 0.4);
+}
+
+.btn-2 {
+    background-color: var(--secondary-color);
+    color: white;
+    /* Transition for 3D flip effect */
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.btn-2:hover {
+    transform: rotateY(180deg);
+}
+
+.btn-3 {
+    background-color: var(--warning-color);
+    color: var(--dark-color);
+    /* Transition for shake effect */
+    transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.btn-3:hover {
+    animation: shake 0.5s;
+    box-shadow: 0 0 20px rgba(253, 203, 110, 0.8);
+}
+
+.btn-4 {
+    background-color: var(--success-color);
+    color: white;
+    /* Continuous pulse animation on hover */
+    transition: transform 0.3s;
+}
+
+.btn-4:hover {
+    animation: pulse 1s infinite;
+}
+
+/* Keyframe animations */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Continuous animations */
+.continuous-animations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.animation-box {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius);
+    background-color: white;
+    box-shadow: var(--shadow);
+    color: var(--dark-color);
+}
+
+.animation-box i {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.bounce {
+    /* Continuous bounce animation */
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.rotate {
+    /* Continuous rotation animation */
+    animation: rotate 4s infinite linear;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0); }
+    100% { transform: rotate(360deg); }
+}
+
+.color-change {
+    /* Continuous color change animation */
+    animation: colorChange 5s infinite alternate;
+}
+
+@keyframes colorChange {
+    0% { background-color: #a29bfe; }
+    25% { background-color: #74b9ff; }
+    50% { background-color: #55efc4; }
+    75% { background-color: #ffeaa7; }
+    100% { background-color: #fd79a8; }
+}
+
+.float {
+    /* Floating animation */
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+/* Transform effects */
+.transform-demo {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 150px;
+    height: 150px;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.transform-card {
+    /* Transform on hover with different effects */
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.transform-card:hover {
+    transform: perspective(500px) rotateY(20deg) scale(1.1);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.transform-card:nth-child(2):hover {
+    transform: perspective(500px) rotateX(20deg) scale(1.1);
+}
+
+.transform-card:nth-child(3):hover {
+    transform: perspective(500px) rotateY(-20deg) rotateX(10deg) scale(1.1);
+}
+
+/* ============================================
+   Part 2: JavaScript Functions Styles
+   ============================================ */
+
+.function-demo .input-group {
+    margin-bottom: 15px;
+}
+
+.function-demo label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.function-demo input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.function-demo input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+}
+
+.func-btn {
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.func-btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px);
+}
+
+.result-container {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.result-box {
+    padding: 15px;
+    background-color: #f1f2f6;
+    border-radius: 5px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 15px 0;
+    transition: var(--transition);
+}
+
+.color-box {
+    height: 80px;
+    border-radius: var(--border-radius);
+    margin-top: 15px;
+    border: 2px dashed #ddd;
+    transition: var(--transition);
+}
+
+.scope-info {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #e3f2fd;
+    border-radius: 5px;
+    border-left: 4px solid #2196f3;
+}
+
+.scope-info code {
+    background-color: #333;
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: monospace;
+}
+
+.reusable-functions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.function-card {
+    padding: 20px;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+/* ============================================
+   Part 3: Combined CSS & JavaScript Styles
+   ============================================ */
+
+.animation-controller {
+    text-align: center;
+}
+
+.anim-box {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 30px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 1.2rem;
+    box-shadow: var(--shadow);
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.control-btn {
+    padding: 12px 20px;
+    background-color: var(--dark-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.control-btn:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+.animation-status {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.animation-status p {
+    padding: 10px 20px;
+    background-color: #f1f2f6;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+#current-animation, #animation-status {
+    color: var(--primary-color);
+}
+
+/* Card flip animation */
+.flip-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.flip-card {
+    width: 180px;
+    height: 240px;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--border-radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.flip-card-front {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+}
+
+.flip-card-front i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.flip-card-back {
+    background: linear-gradient(135deg, var(--accent-color), var(--warning-color));
+    color: white;
+    transform: rotateY(180deg);
+}
+
+.flip-card-back i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.flip-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Modal styles */
+.modal-btn {
+    padding: 15px 30px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 auto;
+    transition: var(--transition);
+}
+
+.modal-btn:hover {
+    background-color: #e84393;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(232, 67, 147, 0.3);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: white;
+    width: 90%;
+    max-width: 600px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    transform: translateY(50px) scale(0.9);
+    opacity: 0;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.modal.active .modal-content {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: var(--transition);
+}
+
+.close-btn:hover {
+    transform: scale(1.2);
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.modal-body ul {
+    margin: 15px 0 15px 20px;
+}
+
+.modal-body li {
+    margin-bottom: 8px;
+}
+
+.modal-footer {
+    padding: 20px;
+    text-align: center;
+    background-color: #f8f9fa;
+}
+
+/* Animation classes for JavaScript to toggle */
+.animate {
+    animation: moveAndColor 2s infinite alternate;
+}
+
+@keyframes moveAndColor {
+    0% {
+        transform: translateX(0) rotate(0);
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    }
+    50% {
+        transform: translateX(50px) rotate(180deg);
+        background: linear-gradient(135deg, var(--accent-color), var(--warning-color));
+    }
+    100% {
+        transform: translateX(-50px) rotate(360deg);
+        background: linear-gradient(135deg, var(--success-color), #00cec9);
+    }
+}
+
+.spin {
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0); }
+    100% { transform: rotate(360deg); }
+}
+
+.jump {
+    animation: jump 0.8s infinite alternate;
+}
+
+@keyframes jump {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-30px); }
+}
+
+/* ============================================
+   Footer & Responsive Styles
+   ============================================ */
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: var(--dark-color);
+    color: white;
+    margin-top: 40px;
+}
+
+footer p {
+    margin-bottom: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .section {
+        padding: 20px;
+        margin: 0 15px 30px;
+    }
+    
+    .button-group, .controls, .flip-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .animation-status {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .reusable-functions {
+        grid-template-columns: 1fr;
+    }
+    
+    header h1 {
+        font-size: 2.2rem;
+    }
+}
